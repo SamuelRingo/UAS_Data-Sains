@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediksi Harga Mobil</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Mengimpor ONNX Runtime Web dari CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h2>Prediksi Harga Mobil Baru</h2>
+        <p>Masukkan spesifikasi mobil untuk memperkirakan harga jualnya.</p>
+        
+        <form id="predictForm">
+            <div class="input-group">
+                <label>Engine Size (L):</label>
+                <input type="number" id="engine" step="0.1" value="2.45" required>
+            </div>
+            <div class="input-group">
+                <label>Horsepower:</label>
+                <input type="number" id="hp" step="1" value="142.5" required>
+            </div>
+            <div class="input-group">
+                <label>Wheelbase:</label>
+                <input type="number" id="wheelbase" step="0.1" value="110.0" required>
+            </div>
+            <div class="input-group">
+                <label>Width:</label>
+                <input type="number" id="width" step="0.1" value="70.2" required>
+            </div>
+            <div class="input-group">
+                <label>Length:</label>
+                <input type="number" id="length" step="0.1" value="189.7" required>
+            </div>
+            <div class="input-group">
+                <label>Curb Weight:</label>
+                <input type="number" id="weight" step="0.01" value="3.22" required>
+            </div>
+            <div class="input-group">
+                <label>Fuel Capacity:</label>
+                <input type="number" id="fuel_cap" step="0.1" value="19.2" required>
+            </div>
+            <div class="input-group">
+                <label>Fuel Efficiency (MPG):</label>
+                <input type="number" id="fuel_eff" step="0.1" value="24.0" required>
+            </div>
+            <button type="button" onclick="runPrediction()">Prediksi Harga</button>
+        </form>
+
+        <div class="result-box">
+            <h3 id="resultText">Estimasi Harga: -</h3>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
